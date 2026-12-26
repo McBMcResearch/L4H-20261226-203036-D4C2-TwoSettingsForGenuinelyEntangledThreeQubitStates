@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261226-203036-D4C2-TwoSettingsForGenuinelyEntangledThreeQubitStates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d0a1ae2657ba44e33443020a9a1715b3fb7f354a814fdc7b15227d4d6aa976d1",
+      "source": {
+        "revision": "cfa5a87566b864b6ccd8f3ceee11b94642948e81",
+        "path": "README.md",
+        "sha256": "4a093bfb971e308e94df2c07a195dba1ce39a96b179b5c3313d140341e329a27",
+        "authors": [
+          "Ignacy Stachura",
+          "Owidiusz Makuta",
+          "Remigiusz Augusiak"
+        ],
+        "locator": "Section 5, PDF p. 10, paragraph 3, first sentence, three-qubit part",
+        "prior_credit": "Ignacy Stachura, Owidiusz Makuta and Remigiusz Augusiak provide the cited two-setting result. Credit to Yu and Oh for the earlier tripartite Hardy approach and Curchod, Almeida and Acín for the lifting construction."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every genuinely tripartite entangled complex three-qubit pure state admits two rank-one projective measurement settings at each party such that its one-copy Born table lies outside the nonsignaling bilocal model.",
+          "title": "Two local settings suffice for genuinely entangled three-qubit pure states",
+          "value": "Checks the exact experimental resource count for the three-qubit instance."
+        },
+        "zh": {
+          "statement": "任意真三方纠缠的复三比特纯态，均存在每方两个秩一投影测量设置，使得对其单份拷贝的 Born 概率表不属于无信号双局域模型。",
+          "title": "真三方纠缠的三比特纯态每方只需两个局域设置",
+          "value": "核验三比特情形所需实验设置的确切数量。"
+        }
+      }
+    }
+  }
 }
