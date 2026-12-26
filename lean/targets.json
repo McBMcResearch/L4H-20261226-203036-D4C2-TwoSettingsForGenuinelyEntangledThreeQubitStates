@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d0a1ae2657ba44e33443020a9a1715b3fb7f354a814fdc7b15227d4d6aa976d1",
-      "source": {
-        "revision": "cfa5a87566b864b6ccd8f3ceee11b94642948e81",
-        "path": "README.md",
-        "sha256": "4a093bfb971e308e94df2c07a195dba1ce39a96b179b5c3313d140341e329a27",
-        "authors": [
-          "Ignacy Stachura",
-          "Owidiusz Makuta",
-          "Remigiusz Augusiak"
-        ],
-        "locator": "Section 5, PDF p. 10, paragraph 3, first sentence, three-qubit part",
-        "prior_credit": "Ignacy Stachura, Owidiusz Makuta and Remigiusz Augusiak provide the cited two-setting result. Credit to Yu and Oh for the earlier tripartite Hardy approach and Curchod, Almeida and Acín for the lifting construction."
-      },
       "reading": {
         "en": {
           "statement": "Every genuinely tripartite entangled complex three-qubit pure state admits two rank-one projective measurement settings at each party such that its one-copy Born table lies outside the nonsignaling bilocal model.",
@@ -37,7 +23,45 @@
           "title": "真三方纠缠的三比特纯态每方只需两个局域设置",
           "value": "核验三比特情形所需实验设置的确切数量。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The genuinely entangled assumption excludes states with a factored party. Degenerate Schmidt coefficients and the maximally entangled GHZ state are included.",
+        "correspondence": {
+          "conclusion": "Every genuinely tripartite entangled complex three-qubit pure state admits two rank-one projective measurement settings at each party such that its one-copy Born table lies outside the nonsignaling bilocal model.",
+          "correspondence": "The three singletons exhaust the unordered cuts. The finite setting alphabet has cardinality two at every site. The result excludes every mixture in the named model, by the violation of the cited Bell inequality.",
+          "definitions": "Each local orthonormal basis has two vectors. The Born formula uses their product overlap with the unit vector. The hidden decomposition sums over cuts with nonsignaling blocks.",
+          "hypotheses": "The pure state is a unit vector on three qubits and is not a product across any singleton versus pair cut. The hidden response terms may mix cuts, with both blocks obeying nonsignaling inside their groups.",
+          "reviewer": "site-review-GaYdMBZ-8uWwASWBn5R-uIxDKb1los1-tPCQhq6Ryn0",
+          "scope": "Section 5, PDF p. 10, paragraph 3, first sentence, three-qubit part",
+          "source_statement": "Every genuinely tripartite entangled complex three-qubit pure state admits two rank-one projective measurement settings at each party such that its one-copy Born table lies outside the nonsignaling bilocal model."
+        },
+        "dependencies": "The earlier definitions and the cited theorem supply the hypotheses and meaning of this Discussion point.",
+        "domains": "The pure state is a unit vector on three qubits and is not a product across any singleton versus pair cut. The hidden response terms may mix cuts, with both blocks obeying nonsignaling inside their groups.",
+        "evidence": {
+          "audit_sha256": "f746a062e3bd4414d9cbe5ac21cc4ad9ea6a002c1c20e729b9853e5182460ead",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80880b36e5243862895e3799a63992ff1c5761071814a0f846cc307fbfc9cde1"
+        },
+        "nonvacuity": "The three-qubit GHZ state is a valid normalized input and admits a strict Bell witness.",
+        "preparer": "site-publication-cfa5a87566b864b6ccd8f3ceee11b94642948e81",
+        "reviewer": "site-review-GaYdMBZ-8uWwASWBn5R-uIxDKb1los1-tPCQhq6Ryn0",
+        "source_sha256": "4a093bfb971e308e94df2c07a195dba1ce39a96b179b5c3313d140341e329a27",
+        "target_digest": "d0a1ae2657ba44e33443020a9a1715b3fb7f354a814fdc7b15227d4d6aa976d1"
+      },
+      "source": {
+        "authors": [
+          "Ignacy Stachura",
+          "Owidiusz Makuta",
+          "Remigiusz Augusiak"
+        ],
+        "locator": "Section 5, PDF p. 10, paragraph 3, first sentence, three-qubit part",
+        "path": "README.md",
+        "prior_credit": "Ignacy Stachura, Owidiusz Makuta and Remigiusz Augusiak provide the cited two-setting result. Credit to Yu and Oh for the earlier tripartite Hardy approach and Curchod, Almeida and Acín for the lifting construction.",
+        "revision": "cfa5a87566b864b6ccd8f3ceee11b94642948e81",
+        "sha256": "4a093bfb971e308e94df2c07a195dba1ce39a96b179b5c3313d140341e329a27"
+      },
+      "state": "ready",
+      "target_digest": "d0a1ae2657ba44e33443020a9a1715b3fb7f354a814fdc7b15227d4d6aa976d1"
     }
   }
 }

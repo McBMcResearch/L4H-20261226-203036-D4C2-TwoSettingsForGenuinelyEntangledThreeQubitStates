@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "任一单比特与其余比特分离时，单项乘积响应已经构成模型，正好由假设排除。零权重分量不改变概率。",
+      "clause": "three-qubit-two-settings",
+      "conclusion": "无信号双局域模型的任意有限凸分解都被排除。式三十的严格违反足以保证这一结论。",
+      "definitions": "幅度中基向量分量取共轭，模平方产生联合概率。按子集筛选相同结果再求和精确给区块边缘。",
+      "dependencies": "参考二十二的附录 A 对不等系数分支给出投影。相等系数的置换对称分支引用 Curchod 等人的定理二。",
+      "hypotheses": "三个单方切分及其互补方向都由非空真子集覆盖，两个区块各自非负归一且逐项满足无信号。",
+      "nonvacuity": "以四、三、二、一、零为系数比例的归一态在每个单比特展开下都有两行独立，直接代入式 A4 得到正差。",
+      "quantifiers": "任给三比特单位态且跨每个切分均非乘积，随后选择各方两组局域基。量词不允许随隐藏变量调整测量。",
+      "scope_and_credit": "第十页第三段首句只涉及三比特子句。定理二归 Stachura、Makuta 和 Augusiak，源文为引用。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80880b36e5243862895e3799a63992ff1c5761071814a0f846cc307fbfc9cde1",
+  "repository": "lean4human/L4H-20261226-203036-D4C2-TwoSettingsForGenuinelyEntangledThreeQubitStates",
+  "reviewer_operation": "site-review-GaYdMBZ-8uWwASWBn5R-uIxDKb1los1-tPCQhq6Ryn0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对三方纯态、每方两个二元投影、无信号双局域分解与严格排除。引用不等式是产生见证的充分条件，目标只要求观测表超出模型，恰当保留源文的资源计数。",
+  "source_digest": "4a093bfb971e308e94df2c07a195dba1ce39a96b179b5c3313d140341e329a27",
+  "target_id": "proposition"
+}

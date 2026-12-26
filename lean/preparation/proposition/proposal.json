@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for three qubits, two settings per party suffice",
+      "id": "three-qubit-two-settings",
+      "lean_fragment": "Fin 2 → Fin 2 → Fin 2 → ℂ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-cfa5a87566b864b6ccd8f3ceee11b94642948e81",
+  "reading": {
+    "en": {
+      "contribution": "Checks the exact experimental resource count for the three-qubit instance.",
+      "credit": "Ignacy Stachura, Owidiusz Makuta and Remigiusz Augusiak provide the cited two-setting result. Credit to Yu and Oh for the earlier tripartite Hardy approach and Curchod, Almeida and Acín for the lifting construction.",
+      "motivation": "The verified general single-copy theorem supplies a finite state-dependent number of settings. This proposition fixes two per party. The cited Theorem 2 supplies this precise count by a named inequality, with the corresponding two-setting bases in its Appendix A.",
+      "statement": "Every genuinely tripartite entangled complex three-qubit pure state admits two rank-one projective measurement settings at each party such that its one-copy Born table lies outside the nonsignaling bilocal model.",
+      "title": "Two local settings suffice for genuinely entangled three-qubit pure states"
+    },
+    "zh": {
+      "contribution": "核验三比特情形所需实验设置的确切数量。",
+      "credit": "原结果由 Ignacy Stachura、Owidiusz Makuta 和 Remigiusz Augusiak 证明。",
+      "motivation": "任意真三方纠缠的复三比特纯态，均存在每方两个秩一投影测量设置，使得对其单份拷贝的 Born 概率表不属于无信号双局域模型。",
+      "statement": "任意真三方纠缠的复三比特纯态，均存在每方两个秩一投影测量设置，使得对其单份拷贝的 Born 概率表不属于无信号双局域模型。",
+      "title": "真三方纠缠的三比特纯态每方只需两个局域设置"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-203036-D4C2-TwoSettingsForGenuinelyEntangledThreeQubitStates",
+  "review_scope": {
+    "boundary_cases": "The genuinely entangled assumption excludes states with a factored party. Degenerate Schmidt coefficients and the maximally entangled GHZ state are included.",
+    "correspondence": {
+      "conclusion": "Every genuinely tripartite entangled complex three-qubit pure state admits two rank-one projective measurement settings at each party such that its one-copy Born table lies outside the nonsignaling bilocal model.",
+      "correspondence": "The three singletons exhaust the unordered cuts. The finite setting alphabet has cardinality two at every site. The result excludes every mixture in the named model, by the violation of the cited Bell inequality.",
+      "definitions": "Each local orthonormal basis has two vectors. The Born formula uses their product overlap with the unit vector. The hidden decomposition sums over cuts with nonsignaling blocks.",
+      "hypotheses": "The pure state is a unit vector on three qubits and is not a product across any singleton versus pair cut. The hidden response terms may mix cuts, with both blocks obeying nonsignaling inside their groups.",
+      "reviewer": "site-review-GaYdMBZ-8uWwASWBn5R-uIxDKb1los1-tPCQhq6Ryn0",
+      "scope": "Section 5, PDF p. 10, paragraph 3, first sentence, three-qubit part",
+      "source_statement": "Every genuinely tripartite entangled complex three-qubit pure state admits two rank-one projective measurement settings at each party such that its one-copy Born table lies outside the nonsignaling bilocal model."
+    },
+    "dependencies": "The earlier definitions and the cited theorem supply the hypotheses and meaning of this Discussion point.",
+    "domains": "The pure state is a unit vector on three qubits and is not a product across any singleton versus pair cut. The hidden response terms may mix cuts, with both blocks obeying nonsignaling inside their groups.",
+    "nonvacuity": "The three-qubit GHZ state is a valid normalized input and admits a strict Bell witness.",
+    "preparer": "site-publication-cfa5a87566b864b6ccd8f3ceee11b94642948e81",
+    "reviewer": "site-review-GaYdMBZ-8uWwASWBn5R-uIxDKb1los1-tPCQhq6Ryn0",
+    "source_sha256": "4a093bfb971e308e94df2c07a195dba1ce39a96b179b5c3313d140341e329a27",
+    "target_digest": "d0a1ae2657ba44e33443020a9a1715b3fb7f354a814fdc7b15227d4d6aa976d1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ignacy Stachura",
+      "Owidiusz Makuta",
+      "Remigiusz Augusiak"
+    ],
+    "locator": "Section 5, PDF p. 10, paragraph 3, first sentence, three-qubit part",
+    "path": "README.md",
+    "prior_credit": "Ignacy Stachura, Owidiusz Makuta and Remigiusz Augusiak provide the cited two-setting result. Credit to Yu and Oh for the earlier tripartite Hardy approach and Curchod, Almeida and Acín for the lifting construction.",
+    "revision": "cfa5a87566b864b6ccd8f3ceee11b94642948e81",
+    "sha256": "4a093bfb971e308e94df2c07a195dba1ce39a96b179b5c3313d140341e329a27"
+  },
+  "source_digest": "4a093bfb971e308e94df2c07a195dba1ce39a96b179b5c3313d140341e329a27",
+  "sources": {
+    "README.md": {
+      "sha256": "4a093bfb971e308e94df2c07a195dba1ce39a96b179b5c3313d140341e329a27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Li–Scholin–Zhang, arXiv:2612.27125v1, §5, PDF p. 10, three-qubit\ntwo-setting claim. The written proof is cited as reference 22. -/\ndef wishpool_target_prop : Prop :=\n  let Site := Fin 3\n  let Word := Site → Fin 2\n  let Cut := {S : Finset Site // S.Nonempty ∧ (Finset.univ \\ S).Nonempty}\n  let Block := fun S : Finset Site => {i : Site // i ∈ S}\n  let BlockWord := fun S : Finset Site => Block S → Fin 2\n  let restrict := fun (S : Finset Site) (a : Word) (i : Block S) => a i.1\n  let box := fun S : Finset Site => BlockWord S → BlockWord S → ℝ\n  let nonsignaling := fun (S : Finset Site) (r : box S) =>\n    (∀ x a, 0 ≤ r x a) ∧\n    (∀ x, (∑ a : BlockWord S, r x a) = 1) ∧\n    (∀ (T : Finset (Block S)) (x y b : BlockWord S),\n      (∀ i ∈ T, x i = y i) →\n      (∑ a : BlockWord S, if T.filter (fun i => a i = b i) = T\n        then r x a else 0) =\n        ∑ a : BlockWord S, if T.filter (fun i => a i = b i) = T\n          then r y a else 0)\n  let ns2 := fun (p : Word → Word → ℝ) =>\n    ∃ (count : ℕ) (weight : Fin count → ℝ) (cut : Fin count → Cut)\n      (left : (h : Fin count) → box (cut h).1)\n      (right : (h : Fin count) → box (Finset.univ \\ (cut h).1)),\n      (∀ h, 0 ≤ weight h) ∧ (∑ h : Fin count, weight h) = 1 ∧\n      (∀ h, nonsignaling (cut h).1 (left h)) ∧\n      (∀ h, nonsignaling (Finset.univ \\ (cut h).1) (right h)) ∧\n      ∀ x a, p x a = ∑ h : Fin count,\n        weight h * left h (restrict (cut h).1 x) (restrict (cut h).1 a) *\n          right h (restrict (Finset.univ \\ (cut h).1) x)\n            (restrict (Finset.univ \\ (cut h).1) a)\n  ∀ (ψ : Word → ℂ),\n    (∑ a : Word, Complex.normSq (ψ a)) = 1 →\n    (∀ c : Cut, ¬ ∃ (u : BlockWord c.1 → ℂ)\n        (v : BlockWord (Finset.univ \\ c.1) → ℂ),\n        ∀ a, ψ a = u (restrict c.1 a) * v (restrict (Finset.univ \\ c.1) a)) →\n    ∃ basis : Site → Fin 2 → Fin 2 → Fin 2 → ℂ,\n      (∀ i x a b,\n        (∑ j : Fin 2, star (basis i x a j) * basis i x b j) =\n          (if a = b then (1 : ℂ) else 0)) ∧\n      ¬ ns2 (fun x a =>\n        Complex.normSq (∑ j : Word,\n          (∏ i : Site, star (basis i (x i) (a i) (j i))) * ψ j))\n",
+    "state": "preparing",
+    "target_digest": "d0a1ae2657ba44e33443020a9a1715b3fb7f354a814fdc7b15227d4d6aa976d1"
+  },
+  "target_id": "proposition"
+}
